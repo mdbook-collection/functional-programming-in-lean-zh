@@ -14,14 +14,144 @@ Lean 是一个基于**依值类型论（Dependent Type Theory）**的交互式�
 
 本书旨在从头到尾线性阅读。概念一次引入一个，后面的章节会假定读者熟悉前面的章节。 有时，后面的章节会深入探讨一个之前仅简要讨论过的主题。本书的某些章节包含练习。 为了巩固你对该章节的理解，这些练习值得一做。在阅读本书时探索 Lean 也很有用， 可以发现能利用你所学知识的创造性新方法。
 
-{{#include Introduction/_lean.md}}
+## 获取 Lean {#getting-lean}
 
-{{#include Introduction/_section.md}}
+在编写并运行 Lean 所编写的程序之前，你需要在自己的计算机上设置 Lean。Lean 工具包括以下内容：
 
-{{#include Introduction/_unicode.md}}
+- `elan`：用于管理 Lean 编译器工具链，类似于 `rustup` 或 `ghcup`。
+- `lake`：用于构建 Lean 包及其依赖项，类似于 `cargo`、`make` 或 Gradle。
+- `lean`：用于对 Lean 文件进行类型检查和编译，并向程序员工具提供当前正在编写的文件的相关信息。   通常，`lean` 是由其他工具而非用户直接调用的。
+- 编辑器插件，如 Visual Studio Code 或 Emacs，可与 `lean` 通信并方便地显示其信息。
 
-{{#include Introduction/_section-2.md}}
+有关安装 Lean 的最新说明，请参阅 [Lean manual](https://lean-lang.org/lean4/doc/quickstart.html)。
 
-{{#include Introduction/_section-3.md}}
+## 排版约定 {#typographical-conventions}
 
-{{#include Introduction/_section-4.md}}
+作为 **输入** 提供给 Lean 的代码示例格式如下：
+
+```lean
+def add1 (n : Nat) : Nat := n + 1
+```
+
+```lean
+#eval add1 7
+```
+
+上面最后一行（以 `#eval` 开头）是指示 Lean 计算答案的命令。Lean 的回复格式如下：
+
+> **Output**
+>
+> ```text
+> 8
+> ```
+
+Lean 返回的错误消息格式如下：
+
+> **Lean Error**
+>
+> ```text
+> Application type mismatch: The argument
+>   "seven"
+> has type
+>   String
+> but is expected to have type
+>   Nat
+> in the application
+>   add1 "seven"
+> ```
+
+警告格式如下：
+
+> **Lean Warning**
+>
+> ```text
+> declaration uses 'sorry'
+> ```
+
+## Unicode字符 {#unicode}
+
+惯用的 Lean 代码会使用各种不属于 ASCII 的 Unicode 字符。例如，希腊字母（如 `α` 和 `β`） 和箭头（`→`）都出现在本书的第一章中。这使得 Lean 代码更接近于普通的数学记法。
+
+在默认的 Lean 设置中，Visual Studio Code 和 Emacs 都允许使用反斜杠（`\`）后跟名称来输入这些字符。 例如，要输入 `α`，请键入 `\alpha`。要了解如何在 Visual Studio Code 中键入字符， 请将鼠标指向该字符并查看工具提示。在 Emacs 中，将光标置于相关字符上，然后使用 `C-c C-k` 即可查看提示。
+
+## 发布历史 {#release-history}
+
+### 2025 年 10 月 {#release-2025-10}
+
+本书已更新到最新的稳定 Lean 版本（版本 4.23.0），现在描述了函数归纳和 `grind` 策略。
+
+### 2025 年 8 月 {#release-2025-08}
+
+这是一个维护版本，用于解决从本书中复制粘贴代码的问题。
+
+### 2025 年 7 月 {#release-2025-07}
+
+本书已更新到 Lean 4.21 版本。
+
+### 2025 年 6 月 {#release-2025-06}
+
+本书已使用 Verso 重新格式化。
+
+### 2025 年 4 月 {#release-2025-04}
+
+本书已 extensively 更新，现在描述 Lean 4.18 版本。
+
+### 2024 年 1 月 {#release-2024-01}
+
+这是一个次要的错误修复版本，修复了示例程序中的一个回归问题。
+
+### 2023 年 10 月 {#release-2023-10}
+
+在此第一个维护版本中，修复了一些小问题，并根据 Lean 的最新版本更新了文本。
+
+### 2023 年 5 月 {#release-2023-05}
+
+本书现已完成！与 4 月的预发布版本相比，许多小细节得到了改进，并修复了小错误。
+
+### 2023 年 4 月 {#release-2023-04}
+
+此版本增加了关于使用策略编写证明的插曲，以及一个结合了性能和成本模型讨论与终止和程序等价证明的最终章节。 这是最终发布之前的最后一个版本。
+
+### 2023 年 3 月 {#release-2023-03}
+
+此版本增加了关于使用依赖类型和索引族编程的章节。
+
+### 2023 年 1 月 {#release-2023-01}
+
+此版本增加了关于单子转换器的章节，其中包括对 `do`-notation 中可用的命令式功能的描述。
+
+### 2022 年 12 月 {#release-2022-12}
+
+此版本增加了关于应用函子的章节，其中还更详细地描述了结构和类型类。 同时改进了对单子的描述。 由于冬季假期，2022 年 12 月的版本推迟到 2023 年 1 月发布。
+
+### 2022 年 11 月 {#release-2022-11}
+
+此版本增加了关于使用单子编程的章节。此外，强制转换部分中使用 JSON 的示例已更新，包含了完整的代码。
+
+### 2022 年 10 月 {#release-2022-10}
+
+此版本完成了类型类章节。此外，在类型类章节之前添加了一个简短的插曲，介绍了命题、证明和策略，因为对这些概念的少量熟悉有助于理解一些标准库类型类。
+
+### 2022 年 9 月 {#release-2022-09}
+
+此版本增加了类型类章节的前半部分，类型类是 Lean 重载运算符的机制，也是组织代码和构建库的重要手段。此外，第二章已更新，以适应 Lean 流 API 的变化。
+
+### 2022 年 8 月 {#release-2022-08}
+
+第三次公开发布增加了第二章，其中描述了程序的编译和运行以及 Lean 的副作用模型。
+
+### 2022 年 7 月 {#release-2022-07}
+
+第二次公开发布完成了第一章。
+
+### 2022 年 6 月 {#release-2022-06}
+
+这是第一次公开发布，包括引言和第一章的一部分。
+
+## 关于作者 {#about-the-author}
+
+David Thrane Christiansen 使用函数式语言已有二十年，使用依赖类型已有十年。 他与 Daniel P. Friedman 合著了 [*The Little Typer*](https://thelittletyper.com/)，该书介绍了依赖类型理论的核心思想。 他拥有哥本哈根信息技术大学的博士学位。 在学习期间，他是 Idris 语言第一个版本的主要贡献者。 离开学术界后，他曾在俄勒冈州波特兰的 Galois 和丹麦哥本哈根的 Deon Digital 担任软件开发人员，并曾担任 Haskell 基金会的执行董事。 在撰写本书时，他受雇于 [Lean Focused Research Organization](https://lean-fro.org)，全职从事 Lean 的工作。
+
+## 许可证 {#license}
+
+本书的原始版本由 David Thrane Christiansen 受微软公司委托撰写，微软公司慷慨地将其以知识共享署名 4.0 国际许可协议发布。 当前版本已由作者在原始版本的基础上进行修改，以适应 Lean 新版本的变化。 有关更改的详细说明，请参阅本书的[源代码仓库](https://github.com/leanprover/fp-lean/)。

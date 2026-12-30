@@ -1,0 +1,8 @@
+[book]
+title = "Lean 函数式编程"
+authors = ["David Thrane Christiansen"]
+language = "zh-CN"
+src = "src"
+
+[output.html]
+mathjax-support = true
